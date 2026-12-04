@@ -1,6 +1,6 @@
-# AutoApply-MCP (Aaroh)
+# Aaroh — Job Discovery & Resume Matching
 
-Autonomous job discovery, evidence-backed 4-factor selection scoring, 7-stage LangGraph research orchestration, and human-in-the-loop Playwright DOM form staging over MCP.
+MCP-based job discovery and resume matching platform with 7-stage LangGraph orchestration, automated careers-page crawling, 4-factor selection scoring, and human-in-the-loop Playwright DOM form staging.
 
 **Live Dashboard:** [https://autoapply-jobs.web.app](https://autoapply-jobs.web.app)
 

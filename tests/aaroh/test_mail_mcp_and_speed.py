@@ -233,9 +233,9 @@ def test_mail_mcp_tools_config_preview_and_smtp_delivery(tmp_path, monkeypatch):
     monkeypatch.delenv("GMAIL_SMTP_APP_PASSWORD", raising=False)
 
     with TestClient(app, base_url="http://127.0.0.1:8090") as client:
-        # Default cadence is every 3 hours (180m)
+        # Default cadence is every 6 hours (360m)
         init_cfg = client.get("/api/mail-digest/config").json()
-        assert init_cfg["interval_minutes"] == 180
+        assert init_cfg["interval_minutes"] == 360
 
         # Invalid email rejected
         bad = client.post("/api/mail-digest/config", json={"recipient_email": "not-an-email"})

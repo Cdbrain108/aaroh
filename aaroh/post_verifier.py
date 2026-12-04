@@ -52,7 +52,24 @@ async def _check_one(client: httpx.AsyncClient, row: dict[str, Any], sem: asynci
                     "active": 0,
                     "checked_at": now,
                 }
-            if 200 <= status < 400:
+            if status in {401, 403, 429, 999} or status >= 500:
+                return {
+                    "job_id": row["job_id"],
+                    "listing_verification": ListingVerificationStatus.STALE_PARTIAL.value,
+                    "apply_url_verification": ApplyUrlVerificationStatus.BLOCKED_OR_INVALID.value,
+                    "active": 0,
+                    "checked_at": now,
+                }
+            if 200 <= status < 300:
+                final_url = str(getattr(resp, "url", "") or url).lower()
+                if any(tok in final_url for tok in ("/login", "/signin", "/auth", "accounts.google.")):
+                    return {
+                        "job_id": row["job_id"],
+                        "listing_verification": ListingVerificationStatus.STALE_PARTIAL.value,
+                        "apply_url_verification": ApplyUrlVerificationStatus.BLOCKED_OR_INVALID.value,
+                        "active": 0,
+                        "checked_at": now,
+                    }
                 body = resp.text[:40_000]
                 if CLOSED_PATTERNS.search(body):
                     return {
@@ -74,7 +91,12 @@ async def _check_one(client: httpx.AsyncClient, row: dict[str, Any], sem: asynci
                     "posted_at": posted,
                     "checked_at": now,
                 }
-            return {"job_id": row["job_id"], "checked_at": now}
+            return {
+                "job_id": row["job_id"],
+                "listing_verification": ListingVerificationStatus.STALE_PARTIAL.value,
+                "apply_url_verification": ApplyUrlVerificationStatus.BLOCKED_OR_INVALID.value,
+                "checked_at": now,
+            }
         except Exception:
             return {"job_id": row["job_id"], "checked_at": now}
 

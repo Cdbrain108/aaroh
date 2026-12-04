@@ -142,7 +142,7 @@ class AutoRunSupervisor:
             en = bool(updates["enabled"])
             self.mail_config["enabled"] = en
             if en and not self.mail_config.get("next_send_at"):
-                mins = int(self.mail_config.get("interval_minutes") or 180)
+                mins = int(self.mail_config.get("interval_minutes") or 360)
                 self.mail_config["next_send_at"] = (datetime.now(timezone.utc) + timedelta(minutes=mins)).isoformat()
         if updates.get("fresher_only") is not None:
             self.mail_config["fresher_only"] = bool(updates["fresher_only"])
@@ -205,7 +205,7 @@ class AutoRunSupervisor:
 
         if not preview_only:
             now_dt = datetime.now(timezone.utc)
-            mins = max(15, int(self.mail_config.get("interval_minutes") or 180))
+            mins = max(15, int(self.mail_config.get("interval_minutes") or 360))
             self.mail_config["last_sent_at"] = utc_now_iso()
             self.mail_config["last_status"] = res.get("status", "dry_run")
             self.mail_config["last_error"] = "" if res.get("status") != "error" else str(res.get("message") or "")
@@ -441,9 +441,8 @@ class AutoRunSupervisor:
 
 
 async def autorun_background_loop(supervisor: AutoRunSupervisor) -> None:
-    """Run scheduled discovery, continuous post verification, 6h walk-ins, and IST/interval Mail+Telegram digests."""
+    """Run scheduled discovery, continuous post verification, 6h walk-ins, and interval Mail digests."""
     await asyncio.sleep(10)
-    sent_ist_slots: dict[str, str] = {}
     while True:
         try:
             st = supervisor.status()
@@ -455,17 +454,6 @@ async def autorun_background_loop(supervisor: AutoRunSupervisor) -> None:
             mail_cfg = supervisor.mail_config
             if mail_cfg.get("enabled") and _is_due(mail_cfg.get("next_send_at")):
                 await supervisor.send_mail_digest_now()
-            if not supervisor.demo and os.getenv("DRY_RUN", "true").strip().lower() == "false":
-                ist_now = datetime.now(timezone(timedelta(hours=5, minutes=30)))
-                day_key = ist_now.strftime("%Y-%m-%d")
-                for slot, hr in (("morning_6am", 6), ("evening_5pm", 17)):
-                    if ist_now.hour == hr and ist_now.minute < 15 and sent_ist_slots.get(slot) != day_key:
-                        sent_ist_slots[slot] = day_key
-                        if mail_cfg.get("recipient_email") or os.getenv("GMAIL_SMTP_USER"):
-                            await supervisor.send_mail_digest_now()
-                        if os.getenv("TG_BOT_TOKEN") and os.getenv("TG_CHAT_ID"):
-                            from aaroh.legacy_bridge import send_telegram_digest
-                            await send_telegram_digest(supervisor.ledger, supervisor.legacy_path)
         except asyncio.CancelledError:
             raise
         except Exception as exc:

@@ -61,7 +61,7 @@ def default_mail_digest_config() -> dict[str, Any]:
     return {
         "enabled": live_smtp,
         "recipient_email": smtp_user,
-        "interval_minutes": 180,
+        "interval_minutes": 360,
         "fresher_only": True,
         "max_jobs": 10,
         "skills": [],
@@ -163,25 +163,12 @@ def build_resume_mail_digest(
     max_jobs: int = 10,
 ) -> dict[str, Any]:
     """Rank active v2 + legacy AI jobs against résumé/skills and render text + HTML digest."""
-    from aaroh.legacy_search import search_legacy_opportunities
-    from aaroh.resume_matcher import _posting_from_dict
+    from aaroh.resume_matcher import _posting_from_dict, _recent_legacy_rows
 
     profile, custom = _resolve_digest_profile(ledger, resume_text=resume_text, skills=skills)
     limit = max(3, min(25, int(max_jobs or 10)))
     v2_rows = [r for r in ledger.list_jobs_with_details() if r.get("active")]
-    leg_rows = (
-        search_legacy_opportunities(
-            legacy_path,
-            profile=profile,
-            track="all",
-            page=1,
-            page_size=40,
-            fresher_only=fresher_only,
-            sort="similarity",
-        ).get("items", [])
-        if legacy_path and legacy_path.is_file()
-        else []
-    )
+    leg_rows = _recent_legacy_rows(legacy_path, limit=120) if legacy_path and legacy_path.is_file() else []
 
     seen_urls: set[str] = set()
     scored: list[dict[str, Any]] = []
