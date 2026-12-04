@@ -1,0 +1,41 @@
+{
+  "indexes": [
+    {
+      "collectionGroup": "public_jobs_summary",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "scope", "order": "ASCENDING" },
+        { "fieldPath": "posted_at_ts", "order": "DESCENDING" },
+        { "fieldPath": "sort_id", "order": "DESCENDING" }
+      ]
+    },
+    {
+      "collectionGroup": "public_jobs_summary",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "scope", "order": "ASCENDING" },
+        { "fieldPath": "created_at_ts", "order": "DESCENDING" },
+        { "fieldPath": "sort_id", "order": "DESCENDING" }
+      ]
+    },
+    {
+      "collectionGroup": "public_jobs_summary",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "scope", "order": "ASCENDING" },
+        { "fieldPath": "fit_score", "order": "DESCENDING" },
+        { "fieldPath": "sort_id", "order": "DESCENDING" }
+      ]
+    },
+    {
+      "collectionGroup": "public_jobs_summary",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "scope", "order": "ASCENDING" },
+        { "fieldPath": "company_lower", "order": "ASCENDING" },
+        { "fieldPath": "sort_id", "order": "DESCENDING" }
+      ]
+    }
+  ],
+  "fieldOverrides": []
+}

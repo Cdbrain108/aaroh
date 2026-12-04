@@ -1,0 +1,168 @@
+{
+  "schema_version": 2,
+  "status": "active_config",
+  "as_of": "2026-12-01",
+  "pilot": {
+    "city": "Bengaluru",
+    "city_aliases": [
+      "Bangalore",
+      "Bengaluru"
+    ],
+    "country": "IN",
+    "timezone": "Asia/Kolkata",
+    "role_families": [
+      "AI Engineering",
+      "Machine Learning",
+      "Generative AI",
+      "Agentic AI"
+    ],
+    "min_candidate_experience_years": 0,
+    "max_candidate_experience_years": 1,
+    "lookback_days": 7,
+    "priority_hours": 72
+  },
+  "profiles": {
+    "fixture": {
+      "external_network": false,
+      "uses": [
+        "fixture-tavily",
+        "aaroh-ats"
+      ]
+    },
+    "live": {
+      "external_network": true,
+      "uses": [
+        "tavily",
+        "aaroh-ats"
+      ],
+      "optional_disabled": [
+        "firecrawl",
+        "hunter",
+        "whatjobs",
+        "jobvetta",
+        "jobo",
+        "himalayas",
+        "exa",
+        "serpapi",
+        "playwright"
+      ]
+    },
+    "ats_only": {
+      "external_network": true,
+      "uses": [
+        "aaroh-ats"
+      ],
+      "discovery_degraded": true
+    }
+  },
+  "providers": [
+    {
+      "id": "tavily",
+      "kind": "vendor_mcp",
+      "stage": "discover_and_extract",
+      "transport": "stdio",
+      "command": "npx",
+      "args": ["-y", "tavily-mcp@0.2.10"],
+      "package": "tavily-mcp",
+      "secret_env_reference": "TAVILY_API_KEY",
+      "intended_capabilities": [
+        "tavily_search",
+        "tavily_extract"
+      ],
+      "conditional_capabilities": [
+        "tavily_map",
+        "tavily_crawl"
+      ],
+      "rest_fallback": {
+        "endpoint": "https://api.tavily.com/search",
+        "extract_endpoint": "https://api.tavily.com/extract",
+        "shares_parent_quota": true,
+        "auth": "bearer"
+      },
+      "allowed_payload": [
+        "general city and role query",
+        "approved public careers URL"
+      ]
+    },
+    {
+      "id": "firecrawl",
+      "stage": "permitted_crawl_fallback",
+      "kind": "vendor_mcp",
+      "transport": "streamable_http",
+      "endpoint": "https://mcp.firecrawl.dev/v2/mcp",
+      "rest_endpoint": "https://api.firecrawl.dev/v1",
+      "auth": "server_side_bearer",
+      "secret_env_reference": "FIRECRAWL_API_KEY",
+      "intended_capabilities": [
+        "firecrawl_search",
+        "firecrawl_scrape",
+        "firecrawl_crawl"
+      ],
+      "allowed_payload": [
+        "general city and role query",
+        "verified public careers URL"
+      ],
+      "enabled": false
+    },
+    {
+      "id": "aaroh-ats",
+      "stage": "verify_postings",
+      "kind": "first_party_mcp",
+      "transport": "stdio",
+      "module": "aaroh.mcp_servers.ats_mcp",
+      "auth": "local_process_boundary",
+      "supported_feeds": [
+        "greenhouse",
+        "lever",
+        "lever-eu",
+        "ashby"
+      ],
+      "intended_capabilities": [
+        "list_public_postings",
+        "get_public_posting"
+      ],
+      "allowed_payload": [
+        "configured board identifier",
+        "posting identifier"
+      ],
+      "durable_state_owner": "aaroh_ledger"
+    },
+    {
+      "id": "hunter",
+      "stage": "optional_contact_enrichment",
+      "kind": "vendor_mcp",
+      "enabled": false,
+      "transport": "streamable_http",
+      "endpoint": "https://mcp.hunter.io/mcp",
+      "rest_endpoint": "https://api.hunter.io/v2",
+      "secret_env_reference": "HUNTER_API_KEY",
+      "auth": "vendor_oauth_or_reviewed_readonly_api_adapter",
+      "intended_capabilities": [
+        "domain_search",
+        "email_verifier"
+      ],
+      "allowed_payload": [
+        "verified company domain",
+        "eligible work channel selected for verification"
+      ]
+    }
+  ],
+  "proposed_limits": {
+    "public_queries_per_cycle": 10,
+    "crawl_pages_per_cycle": 25,
+    "per_provider_concurrency": 2,
+    "optional_contact_lookups_per_week": 5,
+    "company_discovery_interval_hours": 72,
+    "job_refresh_interval_hours": 8,
+    "tavily_credits_per_month": 250,
+    "firecrawl_credits_per_month": 250
+  },
+  "constraints": {
+    "manual_application": true,
+    "application_mcp_calls": false,
+    "outreach_mcp_calls": false,
+    "private_resume_to_discovery_providers": false,
+    "allowed_careers_domains_catalog_required": true,
+    "credentials_in_config": false
+  }
+}

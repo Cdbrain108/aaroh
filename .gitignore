@@ -1,0 +1,72 @@
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+.ssh_keys/
+google_compute_engine.txt
+*service-account*.json
+config/firebase-service-account.json
+*.pem
+*.key
+*.p12
+*.pfx
+mcp_config.json
+
+# Personal Data & Resumes
+config/candidate_profile.json
+config/aaroh_mail_digest.json
+config/Resume.pdf
+config/sample_resume.pdf
+*.pdf
+!tests/aaroh/fixtures/sample-resume.pdf
+
+# Browser Profiles
+chrome_profile/
+chrome_worker_profile/
+
+# Databases, Locks, Backups, Snapshots & Runtime State
+*.sqlite
+*.sqlite-*
+*.db
+*.db-*
+db/*.lock
+db/backups/
+db/live_snapshots/
+db/discovery_sources.json
+db/employer_sources.json
+db/firestore_sync_state.json
+db/board_discovery_cursor.json
+db/legacy_overview_cache.json
+config/scout_runtime.json
+config/scout_health.json
+config/scheduler_state.json
+config/aaroh_autorun.json
+
+# Agent Artifacts, Scratch & Irrelevant/External Folders
+.agents/
+ecc/
+scratch/
+career-ops/
+artifacts/
+PROJECT_STATUS.md
+
+# Firebase Build Cache & Generated Data Snapshots
+firebase_deploy/.firebase/
+firebase_deploy/release/
+firebase_deploy/public/data/
+
+# Python / Node / Test Caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+pytest-cache-files-*/
+.ruff_cache/
+.mypy_cache/
+.venv/
+venv/
+node_modules/
+
+# Logs & Archives
+*.log
+*.zip
+*.tar.gz

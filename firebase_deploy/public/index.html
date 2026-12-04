@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Aaroh — Your AI career workspace</title>
+  <meta name="description" content="Evidence-led opportunities for an early-career AI engineer.">
+  <link rel="icon" href="/static/logo.png"><link rel="stylesheet" href="/static/workspace.css?v=0de27328fae3">
+  <script type="module" src="/static/workspace.js?v=0de27328fae3"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to opportunities</a>
+  <aside class="sidebar" id="sidebar">
+    <a href="#matches" class="brand"><span class="brand-mark">a<span>↗</span></span><span>aaroh<span class="brand-dot">.</span><small>ONE STEP FORWARD</small></span></a>
+    <div class="workspace-label">PERSONAL WORKSPACE <span>01</span></div>
+    <nav aria-label="Workspace"><p class="nav-label">DISCOVER</p>
+      <button data-view="matches" class="nav active"><span>◈</span> Jobs <b id="nav-match-count">—</b></button>
+      <button data-view="walkin" class="nav"><span>🚶</span> Walk-In Drives <b id="nav-walkin-count">0</b></button>
+      <button data-view="remote" class="nav"><span>◎</span> Remote from India</button>
+      <button data-view="international" class="nav"><span>↗</span> International & visas</button>
+      <button data-view="research" class="nav"><span>⌘</span> Research & fellowships</button>
+      <button data-view="news" class="nav"><span>◷</span> Hiring news</button>
+      <button data-view="government" class="nav"><span>▤</span> Government & projects</button>
+      <p class="nav-label">YOUR PIPELINE</p>
+      <button data-view="organizations" class="nav"><span>&#9638;</span> Organizations</button>
+      <button data-view="contacts" class="nav"><span>♧</span> Hiring contacts</button>
+      <button data-view="saved" class="nav"><span>☆</span> Saved opportunities <b id="saved-count">0</b></button>
+      <button data-view="applications" class="nav"><span>▣</span> Applications</button>
+      <p class="nav-label">WORKSPACE</p>
+      <button data-view="sources" class="nav"><span>◷</span> Activity & sources</button>
+      <button data-view="profile" class="nav"><span>◉</span> My profile</button>
+    </nav>
+    <div class="sidebar-note"><span class="tiny-dot"></span> Quality over noise<p>Requirements checked against your experience and skills.</p></div>
+    <button data-view="profile" class="account"><span class="avatar" id="avatar">A</span><span id="account-name">My profile<small>Early-career AI engineer</small></span><span>↗</span></button>
+  </aside>
+  <div class="content-shell">
+    <header class="topbar">
+      <div>
+        <button id="menu-toggle" class="icon-button mobile-only" aria-label="Toggle navigation">☰</button>
+        <span class="breadcrumb">Workspace <span>/</span> <strong id="breadcrumb">My matches</strong></span>
+      </div>
+      <div class="top-actions">
+        <button id="sync-retry-button" class="button" hidden>↻ Sync pending (<span id="sync-pending-count">0</span>)</button>
+        <button id="auth-button" class="button">Sign in to sync</button>
+        <button id="connect-button" class="button">Connect workspace</button>
+        <span id="mode-status" class="mode-status">Connecting…</span>
+        <button id="theme-toggle" class="icon-button" aria-label="Toggle light or dark theme">◐</button>
+      </div>
+    </header>
+    <main id="main" tabindex="-1">
+      <section class="page-heading"><div><p class="eyebrow" id="page-eyebrow">BUILT AROUND YOUR NEXT STEP</p><h1 id="page-title">Your next chapter in AI.</h1><p id="page-description" class="page-description">Early-career opportunities, with the evidence that matters.</p></div><button class="button primary" id="refresh-button"><span>↻</span> Refresh sources</button></section>
+      <div id="notice" class="notice" role="status" hidden></div>
+      <div id="dashboard-stats" class="stats"><div><span>READY TO APPLY</span><strong id="stat-matches">—</strong><small>All saved preferences confirmed</small></div><div><span>NEEDS A CLOSER LOOK</span><strong id="stat-review">—</strong><small>Missing or uncertain evidence</small></div><div><span>FILTERED OUT</span><strong id="stat-excluded">—</strong><small>Experience, skills or access mismatch</small></div><div class="profile-stat"><span>YOUR PROFILE</span><strong id="stat-experience">0–1 <em>year</em></strong><small id="stat-skills">Matching your saved technical skills</small></div></div>
+      <section id="jobs-section">
+        <div class="board-heading"><div><h2 id="board-title">Opportunities for you</h2><p id="board-description">Experience and skill fit come before the job title.</p></div><span class="policy-pill">✓ 0–1 year target</span></div>
+        <div class="scope-tabs" role="tablist" aria-label="Eligibility"><button data-scope="review" class="selected" role="tab" aria-selected="true">Needs review <span id="tab-review-count">—</span></button><button data-scope="verified_forms" role="tab" aria-selected="false" hidden>Verified forms <span id="tab-forms-count"></span></button><button data-scope="shortlist" role="tab" aria-selected="false">Ready to apply <span id="tab-match-count">—</span></button><button data-scope="excluded" role="tab" aria-selected="false">Excluded <span id="tab-excluded-count">—</span></button></div>
+        <div class="filters"><label class="search"><span>⌕</span><input id="search" type="search" placeholder="Search role, company or skill…" aria-label="Search opportunities"><kbd>/</kbd></label><select id="kind-filter" aria-label="Opportunity type"><option value="">All opportunity types</option><option value="job">Engineering roles</option><option value="internship">Internships & apprenticeships</option><option value="research">Research</option><option value="fellowship">Fellowships</option><option value="government">Government hiring</option><option value="project">Projects & contracts</option></select><select id="sort-filter" aria-label="Sort opportunities"><option value="recent">Newest posted</option><option value="discovered">Recently discovered</option><option value="fit">Matching skills</option><option value="company">Group by employer</option><option value="diverse">Different employers first</option></select></div>
+        <div id="view-options" class="view-options"></div>
+        <div class="results-line"><p id="results-count" aria-live="polite">Loading opportunities…</p><button id="clear-filters" class="text-button">Reset filters</button></div>
+        <div id="jobs-grid" class="jobs-grid" aria-live="polite"></div>
+        <div class="pagination"><span id="page-label">Page 1</span><div><button id="prev-page" class="button" disabled>← Previous</button><button id="next-page" class="button" disabled>Next →</button></div></div>
+      </section>
+      <section id="walkin-section" hidden>
+        <div class="board-heading">
+          <div>
+            <h2>🚶 Walk-In & Off-Campus Hiring Drives</h2>
+            <p>Source-backed walk-in and off-campus announcements for your roles. Check the verification status and original notice before travelling.</p>
+          </div>
+          <button id="refresh-walkin-btn" class="button"><span>↻</span> Refresh Drives</button>
+        </div>
+        <div class="walkin-city-tabs" role="tablist" aria-label="Filter by City">
+          <button class="city-pill active" data-city="all">All Locations (<span id="walkin-stat-all">0</span>)</button>
+          <button class="city-pill" data-city="hyderabad">📍 Hyderabad (<span id="walkin-stat-hyd">0</span>)</button>
+          <button class="city-pill" data-city="bengaluru">📍 Bengaluru (<span id="walkin-stat-blr">0</span>)</button>
+          <button class="city-pill" data-city="pune">📍 Pune (<span id="walkin-stat-pune">0</span>)</button>
+          <button class="city-pill" data-city="noida">📍 Delhi NCR / Noida</button>
+          <button class="city-pill" data-city="chennai">📍 Chennai</button>
+        </div>
+        <div class="filters">
+          <label class="search" style="flex:1;">
+            <span>⌕</span>
+            <input id="walkin-search" type="search" placeholder="Search company, tech park, role, or skills (e.g. Python, Madhapur, Cognizant)..." aria-label="Search walk-in drives">
+          </label>
+        </div>
+        <div class="results-line">
+          <p id="walkin-results-count" aria-live="polite">Loading walk-in announcements…</p>
+        </div>
+        <div id="walkin-grid" class="walkin-grid" aria-live="polite"></div>
+      </section>
+      <section id="updates-section" hidden></section><section id="organizations-section" hidden></section><section id="contacts-section" hidden></section><section id="sources-section" hidden></section><section id="profile-section" hidden></section><section id="applications-section" hidden></section>
+      <footer class="page-footer"><span>aaroh. <span>A considered next step.</span></span><span id="last-updated">Source timestamps appear on every record.</span></footer>
+    </main>
+  </div>
+  <dialog id="job-dialog" aria-labelledby="detail-title"><div class="dialog-top"><span class="eyebrow">OPPORTUNITY DETAILS</span><button id="close-dialog" class="icon-button" aria-label="Close details">✕</button></div><div id="detail-body"></div></dialog>
+  <dialog id="connection-dialog" aria-labelledby="connection-title">
+    <div class="dialog-top"><h2 id="connection-title">Connect your workspace</h2><button id="close-connection" class="icon-button" aria-label="Close connection">&#10005;</button></div>
+    <form id="connection-form" class="connection-form">
+      <p>Connect to your running workspace to view your profile and applications, refresh sources, and stage jobs.</p>
+      <label>Workspace server<input id="server-url" type="url" placeholder="https://your-workspace.example" autocomplete="url"></label>
+      <small>Leave blank when this page is served by your workspace.</small>
+      <label>Access token<input id="access-token" type="password" autocomplete="off"></label>
+      <small>Saved for this browser tab only.</small>
+      <p id="connection-error" role="alert"></p>
+      <div><button class="button primary" type="submit">Connect</button><button id="disconnect-button" class="button" type="button">Disconnect</button></div>
+    </form>
+  </dialog>
+  <dialog id="auth-dialog" aria-labelledby="auth-title">
+    <div class="dialog-top"><h2 id="auth-title">Cloud sync account</h2><button id="close-auth" class="icon-button" aria-label="Close cloud account">&#10005;</button></div>
+    <div class="connection-form">
+      <p id="auth-status-text">Sign in with your Firebase account so your applied, dismissed, saved and profile choices sync across browsers.</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <button id="google-signin-button" class="button primary" type="button">Continue with Google</button>
+        <button id="cloud-signout-button" class="button" type="button" hidden>Sign out</button>
+      </div>
+      <form id="email-auth-form" style="display:grid;gap:12px;margin-top:8px;border-top:1px solid var(--border);padding-top:14px;">
+        <label>Email<input id="auth-email" type="email" autocomplete="email" placeholder="you@example.com" required></label>
+        <label>Password<input id="auth-password" type="password" autocomplete="current-password" minlength="6" required></label>
+        <p id="auth-error" role="alert" style="color:var(--red);"></p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <button class="button primary" type="submit" data-auth-mode="signin">Sign in</button>
+          <button class="button" type="button" id="email-signup-button">Create account</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+  <div id="toast" role="status" hidden></div>
+</body>
+</html>

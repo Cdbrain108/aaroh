@@ -1,0 +1,16 @@
+[Unit]
+Description=Aaroh Job Research MCP Web Service
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/aaroh
+Environment=AAROH_HOST=127.0.0.1
+Environment=AAROH_PORT=8090
+EnvironmentFile=/etc/aaroh/aaroh.env
+ExecStart=/opt/aaroh/venv/bin/python -m uvicorn aaroh.app:create_app --factory --host 127.0.0.1 --port 8090
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,17 @@
+[Unit]
+Description=Aaroh continuous job and hiring-news discovery
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/job-mcp
+EnvironmentFile=-/opt/job-mcp/.env
+Environment=AUTOAPPLY_DISABLE_ALERTS=true
+ExecStart=/opt/job-mcp/venv/bin/python -u scripts/continuous_scout.py --no-alerts --publish
+Restart=always
+RestartSec=20
+TimeoutStopSec=30
+
+[Install]
+WantedBy=multi-user.target

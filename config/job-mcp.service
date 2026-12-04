@@ -1,0 +1,20 @@
+[Unit]
+Description=Aaroh AutoApply-MCP Production Engine
+After=network.target nginx.service
+Wants=nginx.service
+
+[Service]
+Type=simple
+User=anujkeshari786
+WorkingDirectory=/home/anujkeshari786/job_mcp
+EnvironmentFile=/home/anujkeshari786/job_mcp/.env
+Environment=DISABLE_SCHEDULER=true
+ExecStart=/home/anujkeshari786/job_mcp/venv/bin/python -m uvicorn main:app --host 127.0.0.1 --port 8080
+Restart=always
+RestartSec=10
+MemoryMax=850M
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

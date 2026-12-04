@@ -1,0 +1,38 @@
+{
+  "enabled": true,
+  "telegram_alerts_enabled": true,
+  "work_window_seconds": 900,
+  "break_seconds": 300,
+  "telegram_interval_seconds": 60,
+  "ats_interval_seconds": 300,
+  "boards_interval_seconds": 900,
+  "search_interval_seconds": 1800,
+  "telegram_channels": [
+    "Jobs204",
+    "ml_ds_ai_jobs"
+  ],
+  "job_boards": [
+    "linkedin",
+    "indeed",
+    "naukri",
+    "glassdoor",
+    "google"
+  ],
+  "boards_queries_per_cycle": 24,
+  "source_batch_size": 30,
+  "search_enabled": true,
+  "search_queries_per_cycle": 8,
+  "search_recency": "w",
+  "social_interval_seconds": 300,
+  "news_feeds": [],
+  "youtube_channels": [],
+  "instagram_accounts": [],
+  "announcement_urls": [],
+  "recheck_limit": 48,
+  "hosting_publish_enabled": true,
+  "results_per_query": 12,
+  "hours_old": 72,
+  "concurrency": 3,
+  "remote_feeds": true,
+  "workday_sites": []
+}

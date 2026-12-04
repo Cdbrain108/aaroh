@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Aaroh — Your AI Career Workspace</title>
+  <link rel="stylesheet" href="/web/styles.css" />
+</head>
+<body>
+  <aside class="sidebar" id="sidebar">
+    <a href="#tab-shortlist" class="brand">
+      <span class="brand-mark" aria-hidden="true">a↗</span>
+      <span>
+        <span class="brand-title">aaroh<span class="brand-dot">.</span></span>
+        <small>ONE STEP FORWARD</small>
+      </span>
+    </a>
+    <div class="workspace-label">PERSONAL WORKSPACE <span>01</span></div>
+    <nav class="sidebar-nav" role="tablist" aria-label="Workspace sections">
+      <p class="nav-label">DISCOVER</p>
+      <button class="nav tab-btn active" data-tab="shortlist" data-title="Shortlist &amp; JD Similarity" role="tab" aria-selected="true" type="button">
+        <span class="nav-left"><span>◈</span> Verified Eligible Jobs</span>
+        <b id="navMatchCount" class="nav-badge">0</b>
+      </button>
+      <div class="nav-sub-group" aria-label="Archive &amp; pipeline quick tracks">
+        <button class="nav nav-sub js-quick-view" data-source="legacy" data-track="remote_india" type="button">
+          <span class="nav-left"><span>↳</span> Remote India</span>
+        </button>
+        <button class="nav nav-sub js-quick-view" data-source="legacy" data-track="international" type="button">
+          <span class="nav-left"><span>↳</span> International &amp; Visas</span>
+        </button>
+        <button class="nav nav-sub js-quick-view" data-source="legacy" data-track="research" type="button">
+          <span class="nav-left"><span>↳</span> Research &amp; Fellowships</span>
+        </button>
+        <button class="nav nav-sub js-quick-view" data-source="legacy" data-track="govt_project" type="button">
+          <span class="nav-left"><span>↳</span> Govt &amp; Projects</span>
+        </button>
+        <button class="nav nav-sub js-quick-view" data-source="v2" data-status="shortlisted" type="button">
+          <span class="nav-left"><span>↳</span> Shortlisted</span>
+        </button>
+        <button class="nav nav-sub js-quick-view" data-source="v2" data-status="applied" type="button">
+          <span class="nav-left"><span>↳</span> Applied</span>
+        </button>
+      </div>
+      <button class="nav tab-btn" data-tab="walkins" data-title="Walk-In &amp; Off-Campus Drives" role="tab" aria-selected="false" type="button">
+        <span class="nav-left"><span>◎</span> Walk-In Drives</span>
+        <b id="navWalkinCount" class="nav-badge">0</b>
+      </button>
+      <button class="nav nav-sub js-scroll-news" type="button">
+        <span class="nav-left"><span>✦</span> Hiring News</span>
+      </button>
+      <button class="nav tab-btn" data-tab="chat" data-title="Research Chat &amp; Live Crawl" role="tab" aria-selected="false" type="button">
+        <span class="nav-left"><span>⌘</span> Research &amp; Scan</span>
+      </button>
+
+      <p class="nav-label">YOUR PIPELINE</p>
+      <button class="nav tab-btn" data-tab="organizations" data-title="1,099+ Orgs &amp; ATS Boards" role="tab" aria-selected="false" type="button">
+        <span class="nav-left"><span>⊞</span> 1,099+ Orgs &amp; ATS</span>
+      </button>
+      <button class="nav tab-btn" data-tab="outreach" data-title="Contacts, HR Drafts &amp; Mail Digest" role="tab" aria-selected="false" type="button">
+        <span class="nav-left"><span>✉</span> HR &amp; Mail Digest</span>
+      </button>
+
+      <p class="nav-label">WORKSPACE</p>
+      <button class="nav tab-btn" data-tab="profile" data-title="Profile, Résumé &amp; Portfolio" role="tab" aria-selected="false" type="button">
+        <span class="nav-left"><span>◉</span> My Profile</span>
+      </button>
+      <button class="nav tab-btn" data-tab="automation" data-title="Agentic Apply, Auto-Run &amp; MCP" role="tab" aria-selected="false" type="button">
+        <span class="nav-left"><span>⚙</span> Auto-Apply &amp; MCP</span>
+      </button>
+    </nav>
+    <div class="sidebar-note">
+      <span class="tiny-dot"></span><strong>Quality over noise</strong>
+      <p>Full-JD similarity, 0–1 YOE screening &amp; paused-submit Agentic Chrome safety.</p>
+    </div>
+  </aside>
+
+  <div class="content-shell">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button id="menuToggleBtn" class="icon-button mobile-only" type="button" aria-label="Toggle sidebar">☰</button>
+        <span class="breadcrumb">Workspace <span>/</span> <strong id="breadcrumbTitle">Shortlist &amp; JD Similarity</strong></span>
+      </div>
+      <div class="topbar-meta">
+        <span id="modeBadge" class="pill pill-muted dev-only">Connecting...</span>
+        <span id="profileBadge" class="pill pill-muted">Loading profile...</span>
+        <span id="legacyBadge" class="pill pill-muted dev-only">Checking archive...</span>
+        <a class="btn btn-ghost btn-sm" href="/api/profile/resume-pdf" target="_blank" rel="noopener noreferrer">Resume PDF</a>
+        <button id="connectCloudBtn" class="btn btn-ghost btn-sm dev-only" type="button">Connect VM</button>
+        <button id="telegramDigestBtn" class="btn btn-secondary btn-sm dev-only" type="button" title="Send or dry-run workspace summary to Telegram">Telegram</button>
+        <button id="devModeBtn" class="btn btn-ghost btn-sm" type="button" title="Unlock VM, RDP &amp; Developer Options">Developer</button>
+        <button id="themeToggleBtn" class="icon-button" type="button" aria-label="Toggle light or dark theme" title="Switch light / dark theme">◐</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="page-heading">
+        <div>
+          <p class="eyebrow">BUILT AROUND YOUR NEXT STEP</p>
+          <h1>Your next chapter in AI.</h1>
+          <p class="subtitle">Continuous multi-source MCP crawling, full-JD résumé similarity ranking, scheduled Mail MCP digests &amp; agentic form filling.</p>
+        </div>
+        <div class="hero-actions">
+          <a class="btn btn-ghost btn-sm" href="/exports/shortlist.xlsx" download>Export Excel</a>
+          <a class="btn btn-ghost btn-sm" href="/exports/shortlist.csv" download>CSV</a>
+          <button id="autoRunNowBtn" class="btn btn-primary" type="button">↻ Crawl &amp; Match Now</button>
+        </div>
+      </section>
+
+      <section class="instant-digest-deck" aria-label="Instant resume match and scheduled Mail MCP digest">
+        <article class="quick-resume-card">
+          <div class="quick-resume-row">
+            <div>
+              <strong>Instant Résumé Match &amp; Rank</strong>
+              <div id="quickResumeStatus" class="muted-text">Upload your PDF, DOCX, TXT, or MD résumé to rank continuously updated jobs by full-JD similarity.</div>
+            </div>
+            <form id="quickResumeForm" class="quick-resume-form">
+              <input id="quickResumeFile" type="file" accept=".pdf,.docx,.txt,.md" aria-label="Upload resume file" />
+              <label class="toggle-chip" title="Save uploaded resume to local workspace">
+                <input id="quickResumePersist" type="checkbox" />
+                <span>Save locally</span>
+              </label>
+              <button id="quickResumeMatchBtn" class="btn btn-primary btn-sm" type="submit">Upload &amp; Rank Jobs</button>
+            </form>
+          </div>
+        </article>
+
+        <article id="mailDigestCard" class="mail-digest-card">
+          <div class="card-head">
+            <div>
+              <strong>Scheduled Mail MCP Digest</strong>
+              <div id="mailDigestMeta" class="muted-text">Email top résumé-matched AI jobs continuously on schedule.</div>
+            </div>
+            <span id="mailDigestStatusBadge" class="pill pill-muted">Digest Off</span>
+          </div>
+          <form id="mailDigestForm" class="digest-form-row">
+            <input id="mailDigestEmail" type="email" placeholder="you@domain.com" aria-label="Digest recipient email" />
+            <input id="mailDigestFile" type="file" accept=".pdf,.docx,.txt,.md" aria-label="Attach resume for Mail Digest" />
+            <select id="mailDigestInterval" aria-label="Digest schedule interval">
+              <option value="60">Every 1h</option>
+              <option value="180" selected>Every 3h</option>
+              <option value="360">Every 6h</option>
+              <option value="720">Every 12h</option>
+              <option value="1440">Every 24h</option>
+            </select>
+            <label class="toggle-chip" title="Enable scheduled Mail MCP digest delivery">
+              <input id="mailDigestToggle" type="checkbox" />
+              <span>Scheduled</span>
+            </label>
+            <button id="mailDigestSaveBtn" class="btn btn-secondary btn-sm" type="submit">Save</button>
+            <button id="mailDigestSendBtn" class="btn btn-primary btn-sm" type="button">Send Digest Now / Preview</button>
+          </form>
+          <div id="mailDigestPreviewBox" class="digest-preview-box hidden"></div>
+        </article>
+      </section>
+
+      <section id="legacySyncBanner" class="sync-banner hidden dev-only">
+        <div>
+          <strong>Original Aaroh Assets Ready</strong>
+          <span id="legacyBannerText" class="muted-text">Sync your verified candidate profile, Resume.pdf, 11 AI target ATS boards, and legacy jobs_ledger.sqlite in one click.</span>
+        </div>
+        <div class="inline-actions">
+          <button id="bannerSyncBtn" class="btn btn-primary btn-sm" type="button">Sync Legacy Workspace</button>
+          <button id="dismissBannerBtn" class="btn btn-ghost btn-sm" type="button">Hide</button>
+        </div>
+      </section>
+
+      <section class="stats" aria-label="Workspace KPIs">
+        <article class="stat-box">
+          <span>Verified Eligible</span>
+          <strong id="kpiEligible">0</strong>
+          <small>0–1 YOE matched roles</small>
+        </article>
+        <article class="stat-box">
+          <span>Needs Review</span>
+          <strong id="kpiReview">0</strong>
+          <small>Undisclosed YOE / details</small>
+        </article>
+        <article class="stat-box">
+          <span>Pipeline Tracked</span>
+          <div class="stat-sub-inline">
+            <strong id="kpiShortlisted">0</strong>
+            <em>Shortlisted · <span id="kpiApplied">0</span> applied</em>
+          </div>
+          <small>Human-gated before Submit</small>
+        </article>
+        <article class="stat-box">
+          <span>Archive &amp; Walk-Ins</span>
+          <div class="stat-sub-inline">
+            <strong id="kpiLegacyTotal">0</strong>
+            <em><span id="kpiWalkins">0</span> drives</em>
+          </div>
+          <small>jobs_ledger.sqlite + live feeds</small>
+        </article>
+      </section>
+
+      <section class="action-bar dev-only">
+        <div class="run-controls">
+          <label class="inline-field">
+            <span>Cities</span>
+            <input id="runCitiesInput" type="text" value="Bengaluru, Hyderabad, Pune" placeholder="Bengaluru, Hyderabad, Remote" />
+          </label>
+          <button id="runLiveBtn" class="btn btn-secondary btn-sm" type="button">Run Live Discovery</button>
+          <button id="runAtsBtn" class="btn btn-secondary btn-sm" type="button">ATS Boards Only</button>
+          <button id="runFixtureBtn" class="btn btn-ghost btn-sm" type="button">Replay Fixture</button>
+          <span class="run-status-pill"><span id="crawlerLiveDot" class="live-dot"></span><span id="runStatusText">Idle</span></span>
+        </div>
+        <div class="autorun-strip">
+          <label class="toggle-chip" title="Continuously crawl AI job sites, ATS boards, DDG, &amp; JobSpy">
+            <input id="autoRunToggle" type="checkbox" />
+            <span>Auto-Run Crawler</span>
+          </label>
+          <select id="autoRunInterval" aria-label="Auto-run interval">
+            <option value="60" selected>Every 1h</option>
+            <option value="180">Every 3h</option>
+            <option value="360">Every 6h</option>
+          </select>
+          <button id="linkedinQuickBtn" class="btn btn-secondary btn-sm" type="button">LinkedIn Search</button>
+          <button id="verifyLinksBtn" class="btn btn-secondary btn-sm" type="button">Verify Legacy Links</button>
+          <span id="autoRunStatusText" class="run-status-pill">Auto-Run: Idle</span>
+        </div>
+      </section>
+
+      <!-- TAB 1: SHORTLIST & LEGACY TRACKS -->
+      <section id="tab-shortlist" class="tab-panel active">
+        <div class="panel-header-row">
+          <div class="segmented" id="ledgerSourceToggle">
+            <button class="seg-btn active" data-source="v2" type="button">Aaroh Live &amp; Crawled Shortlist</button>
+            <button class="seg-btn" data-source="legacy" type="button">Legacy Tracks (Archive)</button>
+          </div>
+          <div id="legacyTrackBar" class="chip-row hidden">
+            <button class="chip active" data-track="all" type="button">All Tracks</button>
+            <button class="chip" data-track="bengaluru" type="button">Bengaluru</button>
+            <button class="chip" data-track="remote_india" type="button">Remote India</button>
+            <button class="chip" data-track="international" type="button">International &amp; Visas</button>
+            <button class="chip" data-track="research" type="button">Research &amp; Fellowships</button>
+            <button class="chip" data-track="govt_project" type="button">Govt &amp; Projects</button>
+            <button class="chip" data-track="shortlisted" type="button">Legacy Approved</button>
+            <button class="chip" data-track="applied" type="button">Legacy Applied</button>
+          </div>
+        </div>
+
+        <div class="filters-row">
+          <input id="jobSearchInput" type="search" placeholder="Similarity search: RAG, LangGraph, Multi-Agent, Python, Bengaluru..." />
+          <select id="sortFilter">
+            <option value="similarity" selected>Sort: Profile + JD Similarity</option>
+            <option value="default">Sort: Priority 72h / Score</option>
+          </select>
+          <select id="eligibilityFilter">
+            <option value="all">All Eligibility</option>
+            <option value="eligible">Eligible</option>
+            <option value="review_needed">Needs Review</option>
+            <option value="ineligible">Ineligible</option>
+          </select>
+          <select id="statusFilter">
+            <option value="all">All Tracker Status</option>
+            <option value="new">New</option>
+            <option value="shortlisted">Shortlisted</option>
+            <option value="applied">Applied</option>
+            <option value="skipped">Skipped</option>
+          </select>
+          <select id="recencyFilter">
+            <option value="all">Any Recency</option>
+            <option value="priority_72h">Priority &le;72h</option>
+            <option value="within_7d">Within 7 days</option>
+            <option value="unknown">Undisclosed Date</option>
+          </select>
+          <label class="toggle-chip" title="Filter out Senior/Architect roles requiring >1 year experience">
+            <input id="fresherOnlyToggle" type="checkbox" checked />
+            <span>Fresher Only (0–1 YOE)</span>
+          </label>
+          <button id="refreshJobsBtn" class="btn btn-secondary btn-sm" type="button">Apply Filter</button>
+        </div>
+
+        <details class="portal-import-box">
+          <summary>+ Import Manual Portal Listing (LinkedIn / Naukri / Indeed — verified URL required)</summary>
+          <form id="portalImportForm" class="import-grid">
+            <input id="impUrl" type="url" required placeholder="https://www.naukri.com/job-listings-..." />
+            <input id="impTitle" type="text" required placeholder="Job Title (e.g. Associate AI Engineer)" />
+            <input id="impCompany" type="text" placeholder="Company Name" />
+            <input id="impLocation" type="text" placeholder="Location (e.g. Bengaluru)" />
+            <select id="impWorkplace">
+              <option value="unknown">Workplace: Unknown</option>
+              <option value="hybrid">Hybrid</option>
+              <option value="remote">Remote</option>
+              <option value="onsite">Onsite</option>
+            </select>
+            <button class="btn btn-primary btn-sm" type="submit">Import into Ledger</button>
+          </form>
+        </details>
+
+        <div id="jobsList" class="cards-grid">
+          <article class="job-card skeleton-card" aria-hidden="true">
+            <div class="sk-row"><div class="sk-avatar skeleton"></div><div class="sk-col"><div class="sk-line-lg skeleton"></div><div class="sk-line-sm skeleton"></div></div></div>
+            <div class="sk-pills"><div class="sk-pill skeleton"></div><div class="sk-pill skeleton"></div><div class="sk-pill skeleton"></div></div>
+            <div class="sk-line skeleton"></div>
+          </article>
+          <article class="job-card skeleton-card" aria-hidden="true">
+            <div class="sk-row"><div class="sk-avatar skeleton"></div><div class="sk-col"><div class="sk-line-lg skeleton"></div><div class="sk-line-sm skeleton"></div></div></div>
+            <div class="sk-pills"><div class="sk-pill skeleton"></div><div class="sk-pill skeleton"></div><div class="sk-pill skeleton"></div></div>
+            <div class="sk-line skeleton"></div>
+          </article>
+          <article class="job-card skeleton-card" aria-hidden="true">
+            <div class="sk-row"><div class="sk-avatar skeleton"></div><div class="sk-col"><div class="sk-line-lg skeleton"></div><div class="sk-line-sm skeleton"></div></div></div>
+            <div class="sk-pills"><div class="sk-pill skeleton"></div><div class="sk-pill skeleton"></div><div class="sk-pill skeleton"></div></div>
+            <div class="sk-line skeleton"></div>
+          </article>
+        </div>
+        <div id="legacyPagination" class="pagination-row hidden">
+          <button id="legacyPrevBtn" class="btn btn-secondary btn-sm" type="button">Previous</button>
+          <span id="legacyPageInfo" class="muted-text">Page 1</span>
+          <button id="legacyNextBtn" class="btn btn-secondary btn-sm" type="button">Next</button>
+        </div>
+      </section>
+
+      <!-- TAB 2: WALK-IN DRIVES & HIRING NEWS -->
+      <section id="tab-walkins" class="tab-panel">
+        <div class="panel-header-row">
+          <div>
+            <h2>Walk-In &amp; Off-Campus Drives</h2>
+            <p class="muted-text">Source-backed hiring events parsed from legacy scout SQLite &amp; 6-hour Tavily walk-in discovery.</p>
+          </div>
+          <div class="inline-actions">
+            <label class="checkbox-inline"><input id="walkinVerifiedOnly" type="checkbox" /> Verified Active Only</label>
+            <button id="refreshWalkinsBtn" class="btn btn-primary btn-sm" type="button">↻ Scout Walk-Ins Now</button>
+          </div>
+        </div>
+        <div id="walkinScheduleBar" class="walkin-schedule-bar">
+          <div class="inline-actions">
+            <span class="live-dot"></span>
+            <strong id="walkinScheduleText">6-Hour Tavily Walk-In Scout (Every 360m)</strong>
+            <span id="walkinLastRunText" class="pill pill-info">Last check: Pending</span>
+            <span id="walkinNextRunText" class="pill pill-muted">Next: Scheduled</span>
+          </div>
+          <span id="walkinCountPill" class="pill pill-ok">0 active drives</span>
+        </div>
+        <div class="filters-row">
+          <div class="chip-row" id="walkinCityChips">
+            <button class="chip active" data-city="" type="button">All Cities</button>
+            <button class="chip" data-city="Hyderabad" type="button">Hyderabad</button>
+            <button class="chip" data-city="Bengaluru" type="button">Bengaluru</button>
+            <button class="chip" data-city="Pune" type="button">Pune</button>
+            <button class="chip" data-city="Delhi" type="button">Delhi NCR</button>
+            <button class="chip" data-city="Chennai" type="button">Chennai</button>
+          </div>
+          <input id="walkinSearchInput" type="search" placeholder="Filter company, role, or venue..." />
+        </div>
+        <div id="walkinsList" class="cards-grid"></div>
+        <section id="hiringNewsSection" class="mt-20">
+          <div class="panel-header-row mb-10">
+            <h3>Hiring News &amp; Announcements</h3>
+            <span id="hiringNewsCount" class="pill pill-info">0 signals</span>
+          </div>
+          <div id="hiringNewsList" class="cards-grid"></div>
+        </section>
+      </section>
+
+      <!-- TAB 3: RESEARCH CHAT & LIVE SITE SCAN -->
+      <section id="tab-chat" class="tab-panel">
+        <div class="chat-layout">
+          <aside class="chat-sources-card">
+            <div class="card-head">
+              <h3>Approved &amp; Catalog Sources</h3>
+              <span id="chatSourceCount" class="pill pill-muted">0</span>
+            </div>
+            <input id="chatSourceSearch" type="search" placeholder="Filter companies, ATS, ecosystems..." />
+            <div id="chatSelectedSites" class="chip-row"></div>
+            <div id="chatSourceList" class="source-scroll"></div>
+          </aside>
+          <div class="chat-main-card">
+            <div class="card-head">
+              <div>
+                <h2>Career Research Assistant</h2>
+                <p class="muted-text">Searches both Aaroh ledgers instantaneously or crawls up to 5 selected sites on demand.</p>
+              </div>
+              <label class="checkbox-inline" title="Uses TaskModelRouter (Groq/Inception/OpenAI) with local fallback">
+                <input id="chatUseAiToggle" type="checkbox" /> AI Brief
+              </label>
+            </div>
+            <div class="chip-row" id="chatQuickPrompts">
+              <button class="chip quick-prompt" data-prompt="Find GenAI roles in Bengaluru" type="button">GenAI in Bengaluru</button>
+              <button class="chip quick-prompt" data-prompt="Remote AI Engineer up to 1 year India" type="button">Remote AI (&le;1 yr India)</button>
+              <button class="chip quick-prompt" data-prompt="Show my shortlisted or applied jobs" type="button">Shortlisted &amp; Applied</button>
+              <button class="chip quick-prompt" data-prompt="Show LangGraph or MCP AI startup roles" type="button">LangGraph &amp; MCP</button>
+            </div>
+            <div id="chatMessages" class="chat-feed"></div>
+            <form id="chatForm" class="chat-input-bar">
+              <input id="chatInput" type="text" placeholder="Ask about roles across both ledgers, or click sources on left to scan..." />
+              <button id="chatSearchBtn" class="btn btn-primary" type="submit">Search Ledgers</button>
+              <button id="chatScanBtn" class="btn btn-secondary" type="button">Scan Selected Sites</button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: ORGANIZATIONS & ATS BOARDS -->
+      <section id="tab-organizations" class="tab-panel">
+        <div class="split-panel">
+          <div>
+            <h2>AI Target ATS Boards &amp; v2 Companies</h2>
+            <p class="muted-text">Lever, Ashby, and Greenhouse boards synced from <code>config/target_companies.json</code> and continuous crawlers.</p>
+            <div id="targetCompaniesList" class="mini-cards-grid"></div>
+            <h3 class="mt-20">v2 ATS Source Poll Health</h3>
+            <div id="v2SourcesTableWrap" class="table-wrap"></div>
+          </div>
+          <div>
+            <h2>Legacy 1,099+ AI Organizations Directory</h2>
+            <p class="muted-text">Read-only directory from <code>MASTER_1000_PLUS_AI_TECH_ORGANIZATIONS.csv</code>.</p>
+            <div class="filters-row">
+              <input id="orgSearchInput" type="search" placeholder="Search org name, role, domain..." />
+              <input id="orgCityInput" type="text" placeholder="City (e.g. Hyderabad, Bengaluru)" />
+              <button id="orgFilterBtn" class="btn btn-secondary btn-sm" type="button">Search Orgs</button>
+            </div>
+            <div id="orgRosterWrap" class="table-wrap mt-10"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 5: CONTACTS, HR OUTREACH & MAIL DIGEST -->
+      <section id="tab-outreach" class="tab-panel">
+        <article id="outreachDigestCard" class="mail-digest-card mb-10">
+          <div class="card-head">
+            <div>
+              <h2>Scheduled Mail MCP Job Digest</h2>
+              <p id="outreachDigestMeta" class="muted-text">Deliver résumé-ranked AI jobs continuously via Mail MCP on your chosen cadence.</p>
+            </div>
+            <span id="outreachDigestBadge" class="pill pill-muted">Digest Off</span>
+          </div>
+          <form id="outreachDigestForm" class="digest-form-row">
+            <input id="outreachDigestEmail" type="email" placeholder="recipient@company.com" aria-label="Pipeline digest email" />
+            <input id="outreachDigestFile" type="file" accept=".pdf,.docx,.txt,.md" aria-label="Attach resume for scheduled digest" />
+            <select id="outreachDigestInterval" aria-label="Pipeline digest interval">
+              <option value="60">Every 1h</option>
+              <option value="180" selected>Every 3h</option>
+              <option value="360">Every 6h</option>
+              <option value="720">Every 12h</option>
+              <option value="1440">Every 24h</option>
+            </select>
+            <label class="toggle-chip">
+              <input id="outreachDigestToggle" type="checkbox" />
+              <span>Enable Continuous Digest</span>
+            </label>
+            <button id="outreachDigestSaveBtn" class="btn btn-secondary btn-sm" type="submit">Save Schedule</button>
+            <button id="outreachDigestSendBtn" class="btn btn-primary btn-sm" type="button">Send Digest Now / Preview</button>
+          </form>
+          <div id="outreachDigestPreview" class="digest-preview-box hidden"></div>
+        </article>
+
+        <div class="split-panel">
+          <div>
+            <h2>Verified Employer &amp; Hunter Contacts (v2)</h2>
+            <p class="muted-text">Strict provenance tagging: <code>employer_published</code> vs <code>vendor_found</code>.</p>
+            <div id="v2ContactsList" class="cards-grid"></div>
+          </div>
+          <div>
+            <div class="card-head">
+              <div>
+                <h2>HR Outreach Drafts Queue</h2>
+                <p class="muted-text">Safety gate: <span id="dryRunBadge" class="pill pill-warn">DRY_RUN=true</span></p>
+              </div>
+            </div>
+            <form id="hrDraftForm" class="import-grid mb-10">
+              <input id="hrCompanyInput" type="text" required placeholder="Company (e.g. Sarvam AI)" />
+              <input id="hrRoleInput" type="text" required placeholder="Target Role" />
+              <input id="hrEmailInput" type="email" required placeholder="recruiter@company.com" />
+              <input id="hrRecruiterInput" type="text" placeholder="Recruiter Name" />
+              <button class="btn btn-primary btn-sm" type="submit">Generate Grounded HR Draft</button>
+            </form>
+            <div id="legacyOutreachList" class="cards-grid"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 6: PROFILE, RESUME & PORTFOLIO PROJECTS -->
+      <section id="tab-profile" class="tab-panel">
+        <div class="profile-grid">
+          <div class="card">
+            <div class="card-head">
+              <h2>Candidate Search Profile</h2>
+              <div class="inline-actions">
+                <button id="loadOriginalProfileBtn" class="btn btn-primary btn-sm" type="button">Load Original Profile</button>
+                <button id="syncWorkspaceFullBtn" class="btn btn-secondary btn-sm" type="button">Full Legacy Sync</button>
+                <button id="loadDemoProfileBtn" class="btn btn-ghost btn-sm dev-only" type="button">Demo Profile</button>
+              </div>
+            </div>
+            <form id="profileForm" class="form-stack mt-10">
+              <div class="grid-2">
+                <label>
+                  <span>Target Roles (comma-separated)</span>
+                  <textarea id="profRoles" rows="3" placeholder="AI Engineer, Generative AI Engineer, LLM Engineer"></textarea>
+                </label>
+                <label>
+                  <span>Core Skills (comma-separated)</span>
+                  <textarea id="profSkills" rows="3" placeholder="Python, PyTorch, LangGraph, FastAPI, RAG"></textarea>
+                </label>
+              </div>
+              <div class="grid-4">
+                <label>
+                  <span>Preferred Locations</span>
+                  <input id="profLocations" type="text" placeholder="Bengaluru, Hyderabad, Remote (India)" />
+                </label>
+                <label>
+                  <span>Workplace Preference</span>
+                  <select id="profWorkplace">
+                    <option value="any">Any</option>
+                    <option value="remote">Remote</option>
+                    <option value="hybrid">Hybrid</option>
+                    <option value="onsite">Onsite</option>
+                  </select>
+                </label>
+                <label>
+                  <span>Max Experience (yrs)</span>
+                  <input id="profMaxExp" type="number" step="0.5" min="0" max="30" value="1" />
+                </label>
+                <label>
+                  <span>Min Annual Pay (INR)</span>
+                  <input id="profMinPay" type="number" step="50000" min="0" placeholder="800000" />
+                </label>
+              </div>
+              <label>
+                <span>Tracked ATS Boards (<code>lever:slug</code>, <code>ashby:slug</code>, <code>greenhouse:slug</code>)</span>
+                <input id="profBoards" type="text" placeholder="lever:gushwork, ashby:Level-AI, ashby:smallest" />
+              </label>
+              <label>
+                <span>Résumé Text</span>
+                <textarea id="profResumeText" rows="6" placeholder="Upload Resume.pdf / DOCX below or click Load Original Profile..."></textarea>
+              </label>
+              <div class="inline-actions between">
+                <div class="inline-actions">
+                  <input id="resumeFileInput" type="file" accept=".pdf,.docx,.txt,.md" />
+                  <button id="uploadResumeBtn" class="btn btn-secondary btn-sm" type="button">Parse Uploaded Résumé</button>
+                </div>
+                <label class="checkbox-inline">
+                  <input id="profCloudOptIn" type="checkbox" /> Allow redacted cloud fit explanations
+                </label>
+              </div>
+              <div>
+                <button class="btn btn-primary" type="submit">Save Profile &amp; Recompute All Matches</button>
+              </div>
+            </form>
+          </div>
+          <div class="card">
+            <h2>Portfolio Projects</h2>
+            <p class="muted-text">Projects matched automatically against every role JD.</p>
+            <div id="portfolioProjectsList" class="projects-stack mt-10"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 7: AGENTIC AUTO-APPLY, MCP TRACES, RUNS & MIGRATIONS -->
+      <section id="tab-automation" class="tab-panel">
+        <div class="split-panel">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2>Agentic Auto-Apply Crawler &amp; Chrome Staging</h2>
+                <p class="muted-text">Crawls application form sections, answers screening questions via AI/Profile, fills comma-separated skills, and pauses before Submit (<strong>ALLOW_AUTO_SUBMIT = false</strong>).</p>
+              </div>
+              <div class="inline-actions">
+                <button id="setupChromeBtn" class="btn btn-secondary btn-sm dev-only" type="button">Setup Chrome CDP</button>
+                <span id="autoSubmitBadge" class="pill pill-ok">Human Submit Gate Active</span>
+              </div>
+            </div>
+            <form id="directApplyForm" class="import-grid">
+              <input id="directApplyUrl" type="url" required placeholder="https://jobs.lever.co/... or employer application URL" />
+              <input id="directApplyTitle" type="text" placeholder="Role Title (optional)" />
+              <input id="directApplyCompany" type="text" placeholder="Company Name (optional)" />
+              <button class="btn btn-primary btn-sm" type="submit">Crawl &amp; Fill Form (Agentic)</button>
+            </form>
+            <div id="agenticResultBox" class="card hidden mt-10"></div>
+            <div id="chromeSessionsWrap" class="table-wrap mt-10 dev-only"></div>
+          </div>
+
+          <div class="card dev-only">
+            <h2>Environment Keys &amp; Shared LLM Quota Ledger</h2>
+            <div id="envCapsGrid" class="cap-grid mt-10"></div>
+            <div id="quotaTableWrap" class="table-wrap mt-16"></div>
+          </div>
+        </div>
+
+        <div class="split-panel mt-20 dev-only">
+          <div class="card">
+            <h2>LangGraph Discovery Runs &amp; Live SSE Progress</h2>
+            <pre id="liveSseLog" class="sse-console mt-10">Waiting for discovery run events...</pre>
+            <div id="runsHistoryWrap" class="table-wrap mt-16"></div>
+          </div>
+          <div class="card">
+            <h2>Excel Workbook &amp; Legacy SQLite Migration</h2>
+            <div class="form-stack mt-10">
+              <div class="inline-actions">
+                <input id="xlsxFileInput" type="file" accept=".xlsx" />
+                <button id="previewXlsxBtn" class="btn btn-secondary btn-sm" type="button">Preview Workbook</button>
+                <button id="commitXlsxBtn" class="btn btn-primary btn-sm hidden" type="button">Commit Preview</button>
+              </div>
+              <div class="inline-actions">
+                <input id="legacyDbPathInput" type="text" value="db/jobs_ledger.sqlite" />
+                <button id="previewLegacyBtn" class="btn btn-secondary btn-sm" type="button">Preview Legacy SQLite</button>
+              </div>
+              <pre id="migrationOutput" class="sse-console">No migration preview run yet.</pre>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- EVIDENCE & DETAIL MODAL -->
+  <dialog id="evidenceDialog" class="modal">
+    <div class="modal-inner">
+      <div class="modal-head">
+        <div>
+          <h2 id="modalTitle">Job Evidence</h2>
+          <p id="modalSubtitle" class="muted-text"></p>
+        </div>
+        <button id="closeModalBtn" class="btn btn-ghost btn-sm" type="button">Close</button>
+      </div>
+      <div id="modalBody" class="modal-body"></div>
+    </div>
+  </dialog>
+
+  <!-- CONNECT CLOUD WORKSPACE MODAL -->
+  <dialog id="connectDialog" class="modal">
+    <div class="modal-inner">
+      <div class="modal-head">
+        <div>
+          <h2>Connect Aaroh Backend</h2>
+          <p class="muted-text">Live feeds, résumé upload &amp; agentic form crawler work automatically; enter an optional Bearer token for private profile mutations.</p>
+        </div>
+        <button id="closeConnectBtn" class="btn btn-ghost btn-sm" type="button">Close</button>
+      </div>
+      <form id="connectForm" class="form-stack">
+        <label>
+          <span>Backend API URL</span>
+          <input id="cloudServerUrl" type="url" placeholder="https://34-59-2-73.sslip.io" />
+        </label>
+        <label>
+          <span>Optional Workspace Bearer Token</span>
+          <input id="cloudServerToken" type="password" placeholder="AUTOAPPLY_ACCESS_TOKEN (optional)" />
+        </label>
+        <div class="inline-actions">
+          <button class="btn btn-primary btn-sm" type="submit">Save &amp; Connect</button>
+          <button id="clearCloudBtn" class="btn btn-ghost btn-sm" type="button">Reset / Public Live Mode</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- DEVELOPER OPTIONS GATE MODAL -->
+  <dialog id="devGateDialog" class="modal">
+    <div class="modal-inner">
+      <div class="modal-head">
+        <div>
+          <h2>Developer &amp; VM Options</h2>
+          <p class="muted-text">Enter the developer access key to unlock VM connection, crawler configuration, and diagnostics.</p>
+        </div>
+        <button id="closeDevGateBtn" class="btn btn-ghost btn-sm" type="button">Close</button>
+      </div>
+      <form id="devGateForm" class="form-stack">
+        <label>
+          <span>Developer Key</span>
+          <input id="devPasscodeInput" type="password" inputmode="numeric" autocomplete="off" placeholder="Enter key" required />
+        </label>
+        <div id="devGateError" class="dev-error" aria-live="polite"></div>
+        <div class="inline-actions">
+          <button class="btn btn-primary btn-sm" type="submit">Unlock Developer Mode</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <div id="toastStack" class="toast-stack" aria-live="polite"></div>
+
+  <script src="/web/legacy-views.js"></script>
+  <script src="/web/agentic-views.js"></script>
+  <script src="/web/resume-matcher.js"></script>
+  <script src="/web/app.js"></script>
+  <script src="/web/research-chat.js"></script>
+</body>
+</html>

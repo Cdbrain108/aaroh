@@ -1,0 +1,143 @@
+{
+  "schema_version": 1,
+  "status": "active_config",
+  "implementation_options": [
+    "typed_sdk_with_task_policy"
+  ],
+  "defaults": {
+    "max_provider_attempts_per_task": 3,
+    "model_task_deadline_seconds": 25,
+    "max_model_tasks_in_flight": 2,
+    "max_transient_retries_before_failover": 1,
+    "host_scope": "allowlisted_exact_provider_endpoints",
+    "cloud_resume_explanation_opt_in": false
+  },
+  "data_classes": [
+    "generic_city_and_role",
+    "public_job_evidence",
+    "redacted_candidate_evidence_with_opt_in"
+  ],
+  "deployments": [
+    {
+      "alias": "groq_primary",
+      "provider": "groq",
+      "endpoint": "https://api.groq.com/openai/v1",
+      "api_key_env": "GROQ_API_KEY",
+      "fallback_key_envs": ["ROUTER_KEY_1"],
+      "model_id_env": "AAROH_GROQ_MODEL",
+      "default_model": "llama-3.3-70b-versatile",
+      "quota_group_env": "AAROH_GROQ_QUOTA_GROUP",
+      "default_quota_group": "groq_org_default",
+      "enabled": "when_configured_and_qualified",
+      "cost_per_1k_input_usd": 0.00059,
+      "cost_per_1k_output_usd": 0.00079,
+      "allowed_data": [
+        "generic_city_and_role",
+        "public_job_evidence"
+      ]
+    },
+    {
+      "alias": "openai_quality",
+      "provider": "openai",
+      "endpoint": "https://api.openai.com/v1",
+      "api_key_env": "OPENAI_API_KEY",
+      "model_id_env": "AAROH_OPENAI_MODEL",
+      "default_model": "gpt-4o-mini",
+      "quota_group_env": "AAROH_OPENAI_QUOTA_GROUP",
+      "default_quota_group": "openai_org_default",
+      "enabled": "when_configured_and_qualified",
+      "cost_per_1k_input_usd": 0.00015,
+      "cost_per_1k_output_usd": 0.00060,
+      "allowed_data": [
+        "generic_city_and_role",
+        "public_job_evidence",
+        "redacted_candidate_evidence_with_opt_in"
+      ]
+    },
+    {
+      "alias": "inception_optional",
+      "provider": "inception",
+      "endpoint": "https://api.inceptionlabs.ai/v1",
+      "api_key_env": "INCEPTION_API_KEY",
+      "model_id_env": "AAROH_INCEPTION_MODEL",
+      "default_model": "mercury-2",
+      "quota_group_env": "AAROH_INCEPTION_QUOTA_GROUP",
+      "default_quota_group": "inception_default",
+      "enabled": "when_configured_and_qualified",
+      "cost_per_1k_input_usd": 0.00025,
+      "cost_per_1k_output_usd": 0.00100,
+      "allowed_data": [
+        "generic_city_and_role",
+        "public_job_evidence"
+      ]
+    },
+    {
+      "alias": "anthropic_optional",
+      "provider": "anthropic",
+      "endpoint": "https://api.anthropic.com/v1",
+      "api_key_env": "ANTHROPIC_API_KEY",
+      "model_id_env": "AAROH_ANTHROPIC_MODEL",
+      "default_model": "claude-3-5-haiku-latest",
+      "quota_group_env": "AAROH_ANTHROPIC_QUOTA_GROUP",
+      "default_quota_group": "anthropic_default",
+      "enabled": false,
+      "cost_per_1k_input_usd": 0.00080,
+      "cost_per_1k_output_usd": 0.00400,
+      "allowed_data": [
+        "generic_city_and_role",
+        "public_job_evidence",
+        "redacted_candidate_evidence_with_opt_in"
+      ]
+    }
+  ],
+  "task_routes": {
+    "query_planning": [
+      "groq_primary",
+      "inception_optional",
+      "openai_quality",
+      "local_reviewed_templates"
+    ],
+    "public_job_field_extraction": [
+      "groq_primary",
+      "inception_optional",
+      "openai_quality",
+      "local_ats_jsonld_and_rules"
+    ],
+    "agentic_form_question_answering": [
+      "groq_primary",
+      "inception_optional",
+      "openai_quality",
+      "local_evidence_templates"
+    ],
+    "candidate_explanation": [
+      "local_evidence_templates"
+    ],
+    "candidate_explanation_with_explicit_opt_in": [
+      "openai_quality",
+      "local_evidence_templates"
+    ],
+    "agentic_form_question_answering": [
+      "groq_primary",
+      "inception_optional",
+      "openai_quality",
+      "local_evidence_templates"
+    ],
+    "eligibility_score_and_tracker": [
+      "local_deterministic"
+    ]
+  },
+  "limits": {
+    "per_run_model_spend_env": "AAROH_MODEL_RUN_BUDGET_USD",
+    "default_run_budget_usd": 0.25,
+    "monthly_model_spend_env": "AAROH_MODEL_MONTHLY_BUDGET_USD",
+    "default_monthly_budget_usd": 5.0,
+    "credentials_sharing_quota_share_one_counter": true
+  },
+  "payload_exclusions": [
+    "raw_resume",
+    "contacts",
+    "account_credentials",
+    "candidate_private_notes",
+    "application_history"
+  ]
+}

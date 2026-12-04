@@ -1,0 +1,21 @@
+[Unit]
+Description=Aaroh AutoApply-MCP Continuous Discovery Scout
+After=network.target job-mcp.service
+Wants=job-mcp.service
+
+[Service]
+Type=simple
+User=anujkeshari786
+WorkingDirectory=/home/anujkeshari786/job_mcp
+EnvironmentFile=/home/anujkeshari786/job_mcp/.env
+ExecStart=/home/anujkeshari786/job_mcp/venv/bin/python scripts/continuous_scout.py
+Restart=always
+RestartSec=15
+Nice=19
+CPUSchedulingPolicy=other
+MemoryMax=600M
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

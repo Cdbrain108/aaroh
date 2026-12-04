@@ -1,0 +1,16 @@
+{
+  "target_ai_companies": [
+    {"name": "Gushwork", "ats": "lever", "board_token": "gushwork"},
+    {"name": "Drivetrain", "ats": "lever", "board_token": "drivetrain"},
+    {"name": "Level AI", "ats": "ashby", "board_token": "Level-AI"},
+    {"name": "Smallest AI", "ats": "ashby", "board_token": "smallest"},
+    {"name": "OakNorth", "ats": "ashby", "board_token": "oaknorth"},
+    {"name": "UptimeAI", "ats": "ashby", "board_token": "uptimeai"},
+    {"name": "Baseten", "ats": "ashby", "board_token": "baseten"},
+    {"name": "deepset", "ats": "ashby", "board_token": "deepsetai"},
+    {"name": "LangChain", "ats": "ashby", "board_token": "langchain"},
+    {"name": "Ciroos", "ats": "ashby", "board_token": "ciroos"},
+    {"name": "Perplexity", "ats": "ashby", "board_token": "perplexity"}
+  ],
+  "note": "Direct subscriptions from employer posting URLs observed in the ledger."
+}

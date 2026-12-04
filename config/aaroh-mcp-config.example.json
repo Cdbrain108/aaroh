@@ -1,0 +1,25 @@
+{
+  "mcpServers": {
+    "aaroh-ats": {
+      "command": "python",
+      "args": ["-m", "aaroh.mcp_servers.ats_mcp"],
+      "env": {
+        "PYTHONPATH": "."
+      }
+    },
+    "aaroh-shortlist": {
+      "command": "python",
+      "args": ["-m", "aaroh.mcp_servers.shortlist_mcp"],
+      "env": {
+        "PYTHONPATH": "."
+      }
+    },
+    "tavily": {
+      "command": "npx",
+      "args": ["-y", "tavily-mcp@0.2.10"],
+      "env": {
+        "TAVILY_API_KEY": "${TAVILY_API_KEY}"
+      }
+    }
+  }
+}

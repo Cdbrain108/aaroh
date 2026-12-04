@@ -1,0 +1,237 @@
+{
+  "sources": [
+    {
+      "id": "arbeitnow",
+      "name": "Arbeitnow",
+      "url": "https://www.arbeitnow.com/api/job-board-api",
+      "kind": "arbeitnow",
+      "category": "job",
+      "region": "Europe",
+      "subscribed": true
+    },
+    {
+      "id": "sarvam",
+      "name": "Sarvam AI",
+      "url": "https://www.sarvam.ai/careers",
+      "kind": "careers",
+      "category": "job",
+      "region": "India"
+    },
+    {
+      "id": "smallest",
+      "name": "Smallest AI",
+      "url": "https://smallest.ai/careers",
+      "kind": "careers",
+      "category": "job",
+      "region": "Global"
+    },
+    {
+      "id": "soket",
+      "name": "Soket AI",
+      "url": "https://www.soket.ai/",
+      "kind": "careers",
+      "category": "job",
+      "region": "India"
+    },
+    {
+      "id": "gushwork",
+      "name": "Gushwork",
+      "url": "https://www.gushwork.ai/careers",
+      "kind": "careers",
+      "category": "job",
+      "region": "India"
+    },
+    {
+      "id": "arya",
+      "name": "Arya.ai",
+      "url": "https://arya.ai/careers",
+      "kind": "careers",
+      "category": "job",
+      "region": "India"
+    },
+    {
+      "id": "observe",
+      "name": "Observe.AI",
+      "url": "https://www.observe.ai/careers",
+      "kind": "careers",
+      "category": "job",
+      "region": "India / Global"
+    },
+    {
+      "id": "level",
+      "name": "Level AI",
+      "url": "https://thelevel.ai/careers/",
+      "kind": "careers",
+      "category": "job",
+      "region": "India / Global"
+    },
+    {
+      "id": "uniphore",
+      "name": "Uniphore",
+      "url": "https://www.uniphore.com/careers/",
+      "kind": "careers",
+      "category": "job",
+      "region": "India / Global"
+    },
+    {
+      "id": "qdrant",
+      "name": "Qdrant",
+      "url": "https://qdrant.tech/careers/",
+      "kind": "careers",
+      "category": "job",
+      "region": "Global"
+    },
+    {
+      "id": "deepset",
+      "name": "deepset",
+      "url": "https://www.deepset.ai/careers",
+      "kind": "careers",
+      "category": "job",
+      "region": "Europe / Global"
+    },
+    {
+      "id": "jina",
+      "name": "Jina AI",
+      "url": "https://jina.ai/careers/",
+      "kind": "careers",
+      "category": "job",
+      "region": "Global"
+    },
+    {
+      "id": "nomic",
+      "name": "Nomic AI",
+      "url": "https://www.nomic.ai/careers",
+      "kind": "careers",
+      "category": "job",
+      "region": "Global"
+    },
+    {
+      "id": "modal",
+      "name": "Modal",
+      "url": "https://modal.com/careers",
+      "kind": "careers",
+      "category": "job",
+      "region": "Global"
+    },
+    {
+      "id": "baseten",
+      "name": "Baseten",
+      "url": "https://www.baseten.co/careers/",
+      "kind": "careers",
+      "category": "job",
+      "region": "Global"
+    },
+    {
+      "id": "relevance",
+      "name": "Relevance AI",
+      "url": "https://relevanceai.com/careers",
+      "kind": "careers",
+      "category": "job",
+      "region": "Global"
+    },
+    {
+      "id": "remotive",
+      "name": "Remotive public feed",
+      "url": "https://remotive.com/api/remote-jobs?category=software-dev",
+      "kind": "remotive",
+      "category": "job",
+      "region": "Global"
+    },
+    {
+      "id": "remoteok",
+      "name": "Remote OK public feed",
+      "url": "https://remoteok.com/api",
+      "kind": "remoteok",
+      "category": "job",
+      "region": "Global"
+    },
+    {
+      "id": "cdac",
+      "name": "C-DAC recruitment",
+      "url": "https://www.cdac.in/index.aspx?id=ca_career",
+      "kind": "notice",
+      "category": "government",
+      "region": "India"
+    },
+    {
+      "id": "iith",
+      "name": "IIT Hyderabad project staff",
+      "url": "https://iith.ac.in/project-staff/",
+      "kind": "notice",
+      "category": "research",
+      "region": "India"
+    },
+    {
+      "id": "iitm",
+      "name": "IIT Madras ICSR",
+      "url": "https://icandsr.iitm.ac.in/recruitment/",
+      "kind": "notice",
+      "category": "research",
+      "region": "India"
+    },
+    {
+      "id": "iisc",
+      "name": "IISc careers",
+      "url": "https://iisc.ac.in/careers/",
+      "kind": "notice",
+      "category": "research",
+      "region": "India"
+    },
+    {
+      "id": "iiith",
+      "name": "IIIT Hyderabad careers",
+      "url": "https://www.iiit.ac.in/careers/",
+      "kind": "notice",
+      "category": "research",
+      "region": "India"
+    },
+    {
+      "id": "indiaai",
+      "name": "IndiaAI opportunities and news",
+      "url": "https://indiaai.gov.in/",
+      "kind": "notice",
+      "category": "news",
+      "region": "India"
+    },
+    {
+      "id": "meity",
+      "name": "MeitY vacancies",
+      "url": "https://www.meity.gov.in/vacancies",
+      "kind": "notice",
+      "category": "government",
+      "region": "India"
+    },
+    {
+      "id": "rac",
+      "name": "DRDO Recruitment and Assessment Centre",
+      "url": "https://rac.gov.in/",
+      "kind": "notice",
+      "category": "government",
+      "region": "India"
+    },
+    {
+      "id": "isro",
+      "name": "ISRO current opportunities",
+      "url": "https://www.isro.gov.in/CurrentOpportunities.html",
+      "kind": "notice",
+      "category": "government",
+      "region": "India"
+    },
+    {
+      "id": "dst",
+      "name": "DST calls for proposals",
+      "url": "https://dst.gov.in/call-for-proposals",
+      "kind": "notice",
+      "category": "project",
+      "region": "India"
+    },
+    {
+      "id": "anrf",
+      "name": "ANRF research funding",
+      "url": "https://anrfonline.in/",
+      "kind": "notice",
+      "category": "project",
+      "region": "India"
+    }
+  ]
+}

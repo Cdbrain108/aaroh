@@ -1,0 +1,14 @@
+[Unit]
+Description=Aaroh Job Research MCP Continuous Worker
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/aaroh
+EnvironmentFile=/etc/aaroh/aaroh.env
+ExecStart=/opt/aaroh/venv/bin/python -m aaroh.runner --daemon --mode live
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
