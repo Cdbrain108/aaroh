@@ -59,7 +59,7 @@ def default_mail_digest_config() -> dict[str, Any]:
     smtp_user, smtp_pass, _ = smtp_credentials()
     live_smtp = bool(smtp_user and smtp_pass and os.getenv("DRY_RUN", "true").strip().lower() == "false")
     return {
-        "enabled": live_smtp,
+        "enabled": False,
         "recipient_email": smtp_user,
         "interval_minutes": 360,
         "fresher_only": True,
@@ -68,7 +68,7 @@ def default_mail_digest_config() -> dict[str, Any]:
         "resume_text": "",
         "resume_filename": "",
         "last_sent_at": None,
-        "next_send_at": utc_now_iso() if live_smtp else None,
+        "next_send_at": None,
         "last_status": "idle",
         "last_error": "",
         "last_jobs_count": 0,
